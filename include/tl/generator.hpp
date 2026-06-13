@@ -26,6 +26,7 @@
 #include <utility>
 #include <type_traits>
 #include <ranges>
+#include <optional>
 
 namespace tl {
    template <class T>
@@ -65,8 +66,18 @@ namespace tl {
             return {};
          }
 
+         std::suspend_always yield_value(value_type&& v)
+            noexcept(std::is_nothrow_move_constructible_v<value_type>)
+            requires(!std::is_pointer_v<value_type>)
+         {
+            storage_.emplace(std::move(v));
+            value_ = std::addressof(*storage_);
+            return {};
+         }
+
          std::exception_ptr exception_;
          pointer_type value_;
+         std::optional<value_type> storage_;
       };
 
    public:
