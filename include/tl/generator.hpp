@@ -112,8 +112,7 @@ namespace tl {
             (void)this->operator++();
          }
 
-         reference_type operator*() const
-            noexcept(noexcept(std::is_nothrow_copy_constructible_v<reference_type>)){
+         reference_type operator*() const noexcept {
             if constexpr (std::is_pointer_v<value_type>)
                return handle_.promise().value_;
             else
