@@ -77,9 +77,10 @@ namespace tl {
          using handle_type = std::coroutine_handle<promise_type>;
 
       public:
+         using iterator_category = std::input_iterator_tag;
          using value_type = typename promise_type::value_type;
-         using reference_type = typename promise_type::reference_type;
-         using pointer_type = typename promise_type::pointer_type;
+         using reference = typename promise_type::reference_type;
+         using pointer = typename promise_type::pointer_type;
          using difference_type = std::ptrdiff_t;
 
          iterator() = default;
@@ -112,8 +113,8 @@ namespace tl {
             (void)this->operator++();
          }
 
-         reference_type operator*() const
-            noexcept(noexcept(std::is_nothrow_copy_constructible_v<reference_type>)){
+         reference operator*() const
+            noexcept(noexcept(std::is_nothrow_copy_constructible_v<reference>)){
             if constexpr (std::is_pointer_v<value_type>)
                return handle_.promise().value_;
             else
